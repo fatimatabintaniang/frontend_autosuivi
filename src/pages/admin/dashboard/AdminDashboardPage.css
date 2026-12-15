@@ -1,0 +1,44 @@
+.admin-breakdown-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.35rem;
+}
+
+.breakdown-card {
+  padding: 1.4rem;
+}
+
+.breakdown-card h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #38bdf8;
+  margin-bottom: 1rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.breakdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.breakdown-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.breakdown-row strong {
+  color: var(--text-main);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 900px) {
+  .admin-breakdown-grid {
+    grid-template-columns: 1fr;
+  }
+}
+

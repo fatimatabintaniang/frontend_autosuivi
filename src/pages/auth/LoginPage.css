@@ -1,0 +1,517 @@
+.login-split-container {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  background: #0a101d;
+  position: relative;
+  overflow: hidden;
+}
+
+/* LEFT SIDE — Architectural Garage & Midnight Blue Car */
+.login-image-section {
+  width: 55%;
+  height: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  background: #0a101d;
+  display: flex;
+  align-items: flex-start;
+  padding: 3.25rem 4rem;
+  overflow: hidden;
+}
+
+.login-image-section .bg-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 74%;
+  display: block;
+  z-index: 0;
+  animation: kenBurnsCar 18s ease-in-out infinite alternate;
+  will-change: transform;
+  filter: saturate(1.08) contrast(1.04);
+}
+
+.login-image-section .image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 13, 24, 0.78) 0%,
+    rgba(11, 20, 36, 0.34) 42%,
+    rgba(10, 16, 29, 0.22) 72%,
+    rgba(8, 13, 24, 0.68) 100%
+  );
+  z-index: 1;
+}
+
+.hero-glow {
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(125, 224, 255, 0.24) 0%, rgba(27, 73, 120, 0.12) 45%, transparent 72%);
+  top: -90px;
+  left: -80px;
+  z-index: 1;
+  pointer-events: none;
+  animation: floatGlow 7s ease-in-out infinite alternate;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 440px;
+  color: #f8fbff;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(11, 20, 36, 0.72);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(147, 230, 255, 0.42);
+  color: #93e6ff;
+  padding: 0.45rem 0.95rem;
+  border-radius: 9999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 4px 18px rgba(10, 16, 29, 0.45);
+}
+
+.hero-content h2 {
+  font-size: 2.1rem;
+  line-height: 1.2;
+  font-weight: 800;
+  margin-bottom: 0.85rem;
+  color: #ffffff;
+  text-shadow: 0 3px 18px rgba(8, 13, 24, 0.65);
+}
+
+.hero-content p {
+  font-size: 0.93rem;
+  line-height: 1.6;
+  color: #d7e4f2;
+  margin-bottom: 1.45rem;
+  text-shadow: 0 2px 10px rgba(8, 13, 24, 0.55);
+}
+
+.hero-features {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.hero-feature-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  color: #eef5fc;
+  background: rgba(11, 20, 36, 0.62);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(147, 230, 255, 0.16);
+  padding: 0.65rem 0.95rem;
+  border-radius: 12px;
+  transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.hero-feature-item:hover {
+  transform: translateX(5px);
+  border-color: rgba(147, 230, 255, 0.5);
+  background: rgba(17, 33, 58, 0.78);
+}
+
+.hero-feature-item svg {
+  color: #7dd3fc;
+  flex-shrink: 0;
+}
+
+/* RIGHT SIDE — Cool Alabaster & Cobalt Steel Form */
+.login-form-section {
+  width: 60%;
+  height: 100%;
+  position: absolute;
+  right: 0;
+  top: 0;
+  background: linear-gradient(160deg, #f8fbff 0%, #edf3fa 100%);
+  z-index: 3;
+  clip-path: url(#wave-clip);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.svg-clip {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.login-form-content {
+  width: 80%;
+  padding: 2rem 3rem 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.logo-container {
+  width: 62px;
+  height: 62px;
+  background: linear-gradient(135deg, rgba(29, 87, 148, 0.14), rgba(56, 189, 248, 0.16));
+  border: 1px solid rgba(29, 87, 148, 0.18);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 0.9rem auto;
+  box-shadow: 0 8px 24px rgba(27, 73, 120, 0.15);
+  animation: pulseLogo 3s ease-in-out infinite;
+}
+
+.login-header h1 {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: #0b1628;
+  margin-bottom: 0.3rem;
+  letter-spacing: -0.4px;
+}
+
+.login-header p {
+  color: #1d5794;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.subtitle-info {
+  display: block;
+  color: #5b6d85;
+  font-size: 0.85rem;
+}
+
+.auth-mode-tabs {
+  display: flex;
+  background: #e1eaf5;
+  border: 1px solid #d0deee;
+  padding: 0.25rem;
+  border-radius: 9999px;
+  width: 100%;
+  max-width: 340px;
+  margin-bottom: 1.5rem;
+}
+
+.auth-tab {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 0.55rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #52657d;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.auth-tab.active {
+  background: #ffffff;
+  color: #16487b;
+  box-shadow: 0 3px 10px rgba(15, 29, 52, 0.1);
+  transform: scale(1.02);
+}
+
+.login-form {
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-switch-in {
+  animation: formSwitchFade 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.input-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.error-message {
+  background: rgba(220, 38, 38, 0.1);
+  border: 1px solid rgba(220, 38, 38, 0.22);
+  color: #dc2626;
+  padding: 0.6rem 0.9rem;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  text-align: center;
+  animation: shakeError 0.35s ease;
+}
+
+.success-message {
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  color: #047857;
+  padding: 0.6rem 0.9rem;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  text-align: center;
+  animation: slideUpFade 0.35s ease;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 1rem;
+  color: #7c8ea6;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.input-wrapper:focus-within .input-icon {
+  color: #1d5794;
+  transform: scale(1.08);
+}
+
+.input-wrapper input {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 2.7rem;
+  background-color: #ffffff;
+  border: 1px solid #d5e1ef;
+  border-radius: 30px;
+  color: #0b1628;
+  font-family: inherit;
+  font-size: 0.9rem;
+  transition: all 0.25s ease;
+}
+
+.input-wrapper input::placeholder {
+  color: #93a3b8;
+}
+
+.input-wrapper input:focus {
+  outline: none;
+  border-color: #27639d;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
+}
+
+.btn-login {
+  background: linear-gradient(135deg, #102a4c 0%, #1d5794 55%, #2c7bc2 100%);
+  color: #ffffff;
+  border: 1px solid rgba(125, 211, 252, 0.28);
+  padding: 0.82rem;
+  border-radius: 30px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  width: 100%;
+  margin-top: 0.5rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 24px -6px rgba(27, 73, 120, 0.5);
+}
+
+.btn-login::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(147, 230, 255, 0.28), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.55s ease;
+}
+
+.btn-login:hover:not(:disabled)::after {
+  left: 150%;
+}
+
+.btn-login:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -6px rgba(29, 87, 148, 0.65);
+}
+
+.btn-login:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.login-btn-icon {
+  transition: transform 0.25s ease;
+}
+
+.btn-login:hover:not(:disabled) .login-btn-icon {
+  transform: translateX(4px);
+}
+
+/* Animations */
+@keyframes kenBurnsCar {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.08) translate3d(-1.5%, -1.5%, 0);
+  }
+}
+
+@keyframes floatGlow {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate(40px, 30px) scale(1.15);
+    opacity: 1;
+  }
+}
+
+@keyframes pulseLogo {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(29, 87, 148, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(56, 189, 248, 0);
+  }
+}
+
+@keyframes slideUpFade {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes formSwitchFade {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeInScale {
+  0% {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shakeError {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+.animate-fade-in {
+  animation: fadeInScale 0.85s ease-out forwards;
+}
+
+.hero-stagger-1 {
+  animation: slideUpFade 0.55s ease-out 0.1s both;
+}
+
+.hero-stagger-2 {
+  animation: slideUpFade 0.55s ease-out 0.2s both;
+}
+
+.hero-stagger-3 {
+  animation: slideUpFade 0.55s ease-out 0.3s both;
+}
+
+.hero-stagger-4 {
+  animation: slideUpFade 0.55s ease-out 0.4s both;
+}
+
+.stagger-1 {
+  animation: slideUpFade 0.55s ease-out 0.1s both;
+}
+
+.stagger-2 {
+  animation: slideUpFade 0.55s ease-out 0.2s both;
+}
+
+.stagger-3 {
+  animation: slideUpFade 0.55s ease-out 0.3s both;
+}
+
+.stagger-4 {
+  animation: slideUpFade 0.55s ease-out 0.4s both;
+}
+
+.stagger-5 {
+  animation: slideUpFade 0.55s ease-out 0.5s both;
+}
+
+@media (max-width: 900px) {
+  .login-split-container {
+    flex-direction: column;
+    overflow-y: auto;
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .login-image-section {
+    position: relative;
+    width: 100%;
+    height: auto;
+    min-height: 320px;
+    padding: 2.5rem 1.5rem 3.5rem;
+  }
+
+  .login-form-section {
+    position: relative;
+    width: 100%;
+    min-height: 65vh;
+    clip-path: none;
+    border-top-left-radius: 28px;
+    border-top-right-radius: 28px;
+    margin-top: -28px;
+    justify-content: center;
+  }
+
+  .login-form-content {
+    width: 100%;
+    max-width: 440px;
+    padding: 2.25rem 1.5rem;
+  }
+}

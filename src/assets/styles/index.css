@@ -1,0 +1,137 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  /* Branding AutoSuivi — harmonisé avec le bleu cobalt & cyan LED du visuel */
+  --color-primary: #27639d;
+  --color-primary-hover: #38bdf8;
+  --color-accent: #7dd3fc;
+
+  /* Dark Mode Palette (Default) */
+  --color-bg-dark: #080d18;
+  --color-layout-bg: #0c1424;
+  --color-sidebar-bg: #111c30;
+  --color-card-bg: #16233a;
+  --color-surface: rgba(16, 28, 48, 0.72);
+  --color-surface-hover: rgba(25, 42, 70, 0.85);
+  --color-border: rgba(147, 230, 255, 0.09);
+
+  /* Nav & UI accents */
+  --color-nav-active: #1d5794;
+  --color-nav-border: rgba(56, 189, 248, 0.25);
+  --color-table-header: rgba(11, 20, 36, 0.55);
+  --color-table-hover: rgba(39, 99, 157, 0.22);
+  --color-modal-bg: #16233a;
+  --color-input-border: #38bdf8;
+
+  /* Sidebar specific */
+  --sidebar-text-main: #f8fbff;
+  --sidebar-text-muted: #93a7c4;
+  --color-logout-bg: #1d5794;
+  --color-logout-text: #ffffff;
+
+  /* Text */
+  --text-main: #f8fbff;
+  --text-muted: #93a7c4;
+  --text-dark: #334155;
+  --text-inverse: #0c1424;
+
+  /* Status Colors */
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+  --color-critical: #b91c1c;
+
+  /* Glassmorphism */
+  --glass-bg: rgba(30, 41, 59, 0.65);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.06);
+  --glass-blur: blur(12px);
+}
+
+[data-theme="light"] {
+  --color-bg-dark: #f4f7fe;
+  --color-layout-bg: #f4f7fe;
+  --color-sidebar-bg: #ffffff;
+  --color-card-bg: #ffffff;
+  --color-surface: rgba(255, 255, 255, 1);
+  --color-surface-hover: rgba(244, 247, 254, 1);
+  --color-border: rgba(15, 23, 42, 0.08);
+
+  --color-nav-active: #e0f2fe;
+  --color-nav-border: rgba(2, 132, 199, 0.15);
+  --color-table-header: rgba(248, 250, 252, 0.9);
+  --color-table-hover: rgba(244, 247, 254, 1);
+  --color-modal-bg: #ffffff;
+  --color-input-border: #cbd5e1;
+
+  --sidebar-text-main: #1b2559;
+  --sidebar-text-muted: #64748b;
+  --color-logout-bg: rgba(239, 68, 68, 0.1);
+  --color-logout-text: #ef4444;
+
+  --text-main: #1b2559;
+  --text-muted: #64748b;
+  --text-dark: #1b2559;
+  --text-inverse: #ffffff;
+
+  --glass-bg: rgba(255, 255, 255, 1);
+  --glass-border: 1px solid rgba(15, 23, 42, 0.06);
+  --glass-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--color-bg-dark);
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: var(--glass-border);
+  border-radius: 16px;
+  box-shadow: var(--glass-shadow, 0 10px 25px -10px rgba(0, 0, 0, 0.2));
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
