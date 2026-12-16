@@ -1,6 +1,6 @@
 # AutoSuivi — Frontend Web
 
-Interface web de l'application **AutoSuivi** (suivi des véhicules, carnet d'entretien et gestion des échéances d'assurance), développée en **React + TypeScript + Vite** selon une architecture modulaire inspirée de CyberGuardian AI et connectée à l'API REST Spring Boot (`Backend_AutoSuivi`).
+Interface web de l'application **AutoSuivi** (suivi des véhicules, carnet d'entretien et gestion des échéances d'assurance), développée en **React + TypeScript + Vite** selon une architecture modulaire connectée à l'API REST Spring Boot (`Backend_AutoSuivi`).
 
 ---
 
